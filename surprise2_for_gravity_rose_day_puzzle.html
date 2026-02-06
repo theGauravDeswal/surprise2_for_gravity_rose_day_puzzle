@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lily Day Puzzle</title>
+  <style>
+    body {
+      background: linear-gradient(to bottom, #fff, #f0f8ff);
+      font-family: "Segoe UI", sans-serif;
+      text-align: center;
+      padding: 30px;
+    }
+
+    h1 {
+      color: #5a5a5a;
+    }
+
+    .flower {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      width: 300px;
+      margin: 40px auto;
+    }
+
+    .petal {
+      width: 90px;
+      height: 90px;
+      margin: 5px;
+      background: white;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(45deg);
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s, background 0.3s;
+    }
+
+    .petal:hover {
+      transform: scale(1.1) rotate(45deg);
+      background: #fdf6ff;
+    }
+
+    .clicked {
+      background: #d4f1f9;
+    }
+
+    #message {
+      display: none;
+      margin-top: 30px;
+      font-size: 20px;
+      color: #6b006b;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from {opacity:0;}
+      to {opacity:1;}
+    }
+
+    .hint {
+      font-size: 14px;
+      color: #888;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🌸 Happy Lily Day Puzzle 🌸</h1>
+<p>Click the petals in the correct order to reveal the message.</p>
+<p class="hint">(Hint: start from the top and go clockwise)</p>
+
+<div class="flower">
+  <div class="petal" data-order="1"></div>
+  <div class="petal" data-order="2"></div>
+  <div class="petal" data-order="3"></div>
+  <div class="petal" data-order="4"></div>
+  <div class="petal" data-order="5"></div>
+</div>
+
+<div id="message">
+  💖 <br><br>
+  "Others celebrate roses. You like lilies.<br>
+  And I like choosing <b>you</b> over traditions."
+  <hr>
+  Congrats! You have unlocked the first letter of the puzzle: "H"
+</div>
+
+<script>
+  let currentStep = 1;
+  const petals = document.querySelectorAll(".petal");
+  const message = document.getElementById("message");
+
+  petals.forEach(petal => {
+    petal.addEventListener("click", function() {
+      const order = parseInt(this.dataset.order);
+
+      if (order === currentStep) {
+        this.classList.add("clicked");
+        currentStep++;
+
+        if (currentStep > 5) {
+          message.style.display = "block";
+        }
+      } else {
+        alert("Oops 😅 Try again from the first petal.");
+        resetGame();
+      }
+    });
+  });
+
+  function resetGame() {
+    currentStep = 1;
+    petals.forEach(p => p.classList.remove("clicked"));
+    message.style.display = "none";
+  }
+</script>
+
+</body>
+</html>
